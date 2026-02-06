@@ -9,11 +9,14 @@ import { useGroups } from '../hooks/useGroups';
 import { TaskCard } from '../components/TaskCard';
 import { AddTaskForm, QuickAddTask } from '../components/AddTaskForm';
 import { GroupSidebar } from '../components/GroupSidebar';
+import { EditTaskModal } from '../components/EditTaskModal';
+import { Task } from '../utils/api';
 
 export function Dashboard() {
   const [selectedGroupId, setSelectedGroupId] = useState<string | null>(null);
   const [showAddForm, setShowAddForm] = useState(false);
   const [filter, setFilter] = useState<'all' | 'todo' | 'in_progress' | 'done'>('all');
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
   
   const { groups, refresh: refreshGroups } = useGroups();
   const { 
@@ -178,12 +181,43 @@ export function Dashboard() {
                 key={task.id}
                 task={task}
                 onComplete={async (id) => { await complete(id); refresh(); }}
+                onEdit={(task) => setEditingTask(task)}
                 onDelete={async (id) => { await remove(id); }}
               />
             ))}
           </div>
         )}
+
+        {/* Stats Summary */}
+        <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3">
+          <MiniStat label="Toplam" value={tasks.length} icon="📋" />
+          <MiniStat label="Bekleyen" value={tasks.filter(t => t.status === 'todo').length} icon="⏳" />
+          <MiniStat label="Devam Eden" value={tasks.filter(t => t.status === 'in_progress').length} icon="🔄" />
+          <MiniStat label="Tamamlanan" value={tasks.filter(t => t.status === 'done').length} icon="✅" />
+        </div>
       </div>
+
+      {/* Edit Task Modal */}
+      {editingTask && (
+        <EditTaskModal
+          task={editingTask}
+          groups={groups}
+          onClose={() => setEditingTask(null)}
+          onSave={refresh}
+        />
+      )}
+    </div>
+  );
+}
+
+function MiniStat({ label, value, icon }: { label: string; value: number; icon: string }) {
+  return (
+    <div className="bg-gray-800 rounded-xl p-3 border border-gray-700">
+      <div className="flex items-center gap-2 mb-1">
+        <span className="text-sm">{icon}</span>
+        <span className="text-xs text-gray-500">{label}</span>
+      </div>
+      <div className="text-xl font-bold text-white">{value}</div>
     </div>
   );
 }

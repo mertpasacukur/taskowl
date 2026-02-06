@@ -87,14 +87,15 @@ taskowl/
 ## 🎯 Roadmap
 
 - [x] Proje yapısı
-- [ ] Task CRUD
-- [ ] Grup yönetimi
-- [ ] Öncelik sistemi
-- [ ] Deadline & hatırlatıcılar
-- [ ] Telegram bildirimleri
+- [x] Task CRUD (oluştur, oku, güncelle, sil)
+- [x] Grup yönetimi (kategoriler)
+- [x] Öncelik sistemi (low/medium/high/urgent)
+- [x] Deadline takibi
+- [x] Telegram bildirimleri
 - [ ] Drag & drop sıralama
 - [ ] Filtreleme & arama
 - [ ] Takvim görünümü
+- [ ] Claude AI ile akıllı öneriler
 
 ## 👨‍💻 Geliştirici
 
