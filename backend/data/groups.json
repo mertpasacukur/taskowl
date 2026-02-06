@@ -1,0 +1,29 @@
+[
+  {
+    "id": "default",
+    "name": "Genel",
+    "color": "#6b7280",
+    "icon": "📋",
+    "position": 0,
+    "created_at": 1770393155242,
+    "updated_at": 1770393155242
+  },
+  {
+    "id": "grp_1770393949661",
+    "name": "Grup 1",
+    "color": "#3b82f6",
+    "icon": "📁",
+    "position": 1,
+    "created_at": 1770393949661,
+    "updated_at": 1770393949661
+  },
+  {
+    "id": "grp_1770394005891",
+    "name": "Grup 2",
+    "color": "#3b82f6",
+    "icon": "📁",
+    "position": 2,
+    "created_at": 1770394005891,
+    "updated_at": 1770394005891
+  }
+]

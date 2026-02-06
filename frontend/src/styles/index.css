@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TaskOwl Custom Styles */
+
+body {
+  @apply bg-gray-950 text-gray-100;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-700 rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-600;
+}
+
+/* Priority Colors */
+.priority-low { @apply text-gray-400 bg-gray-500/20; }
+.priority-medium { @apply text-yellow-400 bg-yellow-500/20; }
+.priority-high { @apply text-orange-400 bg-orange-500/20; }
+.priority-urgent { @apply text-red-400 bg-red-500/20; }
+
+/* Status Colors */
+.status-todo { @apply text-gray-400; }
+.status-in_progress { @apply text-blue-400; }
+.status-done { @apply text-green-400; }
+.status-archived { @apply text-gray-600; }
+
+/* Checkbox Animation */
+.task-checkbox {
+  @apply transition-all duration-200;
+}
+
+.task-checkbox:checked {
+  @apply bg-green-500 border-green-500;
+}
+
+/* Card hover */
+.task-card {
+  @apply transition-all duration-200;
+}
+
+.task-card:hover {
+  @apply border-gray-600 shadow-lg;
+  transform: translateY(-1px);
+}
+
+/* Overdue flash */
+.overdue {
+  animation: overdue-pulse 2s infinite;
+}
+
+@keyframes overdue-pulse {
+  0%, 100% { @apply border-red-500/30; }
+  50% { @apply border-red-500/60; }
+}

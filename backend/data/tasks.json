@@ -1,0 +1,38 @@
+[
+  {
+    "id": "task_1770393984123",
+    "title": "Grup 1 - Görev1",
+    "description": "Görev1 Açıklaması",
+    "group_id": "grp_1770393949661",
+    "priority": "urgent",
+    "status": "done",
+    "due_date": 1770653160000,
+    "reminder_at": null,
+    "reminder_sent": 0,
+    "tags": [
+      "#deneme"
+    ],
+    "position": 0,
+    "created_at": 1770393984124,
+    "updated_at": 1770394070714,
+    "completed_at": 1770394070714
+  },
+  {
+    "id": "task_1770394039413",
+    "title": "Grup 2 - Görev2",
+    "description": "Görev2 Açıklama",
+    "group_id": "grp_1770394005891",
+    "priority": "medium",
+    "status": "done",
+    "due_date": 1770998820000,
+    "reminder_at": null,
+    "reminder_sent": 0,
+    "tags": [
+      "#deneme2"
+    ],
+    "position": 1,
+    "created_at": 1770394039413,
+    "updated_at": 1770394046914,
+    "completed_at": 1770394046914
+  }
+]
