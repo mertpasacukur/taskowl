@@ -3,6 +3,7 @@
  * Kişisel İş Takip API'si
  */
 
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { tasksRouter } from './routes/tasks.js';
